@@ -269,7 +269,8 @@ img.ld-img{background-color:rgba(127,127,127,.14);
       if (r.ok) {
         const s = await r.json();
         if (s && s.hub) setState(s.server === 'asleep' ? 'asleep' : s.server === 'starting' ? 'starting' : 'live');
-      }
+      } else if (r.status === 404 && !shown) return;   // not served by the hub (e.g. GitHub Pages): stop asking
+
     } catch (e) {
       if (shown) setState('offline');
     }
